@@ -1,18 +1,16 @@
-# ===================================================
-# 🐌 CHALLENGE B — Dockerfile CHƯA TỐI ƯU
-# ===================================================
-# Dockerfile này hoạt động nhưng tạo image RẤT LỚN
-# Nhiệm vụ: Tối ưu để image nhỏ nhất có thể!
-# ===================================================
-
-FROM node:20
+FROM node:20-alpine
 
 WORKDIR /app
 
-COPY . .
+COPY package.json package-lock.json ./
 
-RUN npm install
+RUN npm ci --omit=dev
+
+COPY src ./src
+
+USER node
 
 EXPOSE 3000
 
 CMD ["node", "src/index.js"]
+
